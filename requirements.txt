@@ -1,0 +1,11 @@
+numpy
+pillow
+opencv-python
+cryptography
+scikit-image
+scikit-learn
+matplotlib
+pandas
+streamlit
+torch
+torchvision
