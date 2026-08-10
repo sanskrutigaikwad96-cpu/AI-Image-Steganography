@@ -7,7 +7,15 @@ from core.attacks import apply_attack
 from core.image_analysis import calculate_mse, calculate_psnr, calculate_ssim
 from core.database import log_history
 
-ATTACKS = ["jpeg_compression", "resize", "gaussian_noise", "gaussian_blur"]
+
+def render_training_help():
+    st.info(
+        "The AI steganalysis model is not available yet. Generate a dataset with "
+        "'python generate_dataset.py', train it with 'python ai/train.py', "
+        "and then reload this page."
+    )
+
+ATTACKS = ["jpeg_compression", "resize", "gaussian_noise", "gaussian_blur", "brightness"]
 
 
 @st.cache_resource
@@ -33,7 +41,7 @@ def render():
             st.image(image, caption="Uploaded image", use_column_width=True)
 
             if model is None:
-                st.warning("No pretrained model available. Train the model and place `models/steganalysis_cnn.pth` in the project root.")
+                render_training_help()
             elif st.button("Analyze"):
                 result = predict(image, model)
                 label = result["label"]

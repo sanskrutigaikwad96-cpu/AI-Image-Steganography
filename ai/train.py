@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 
@@ -28,6 +30,9 @@ def evaluate(model, loader):
 
 
 def train():
+    output_path = Path("models/steganalysis_cnn.pth")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
     train_loader, validation_loader, test_loader = create_loaders(
         "data/train",
         "data/validation",
@@ -66,7 +71,8 @@ def train():
     test_accuracy = evaluate(model, test_loader)
     print(f"Test Accuracy: {test_accuracy:.4f}")
 
-    torch.save(model.state_dict(), "models/steganalysis_cnn.pth")
+    torch.save(model.state_dict(), output_path)
+    print(f"Model saved to {output_path}")
 
 
 if __name__ == "__main__":

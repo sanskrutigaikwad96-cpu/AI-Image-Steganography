@@ -1,4 +1,5 @@
-# AI-Image-Steganography
+python generate_dataset.py
+# or run the VS Code task: "Generate dataset"# AI-Image-Steganography
 
 StegaAI is a complete end-to-end Python project for secure image steganography and steganalysis.
 
@@ -101,3 +102,38 @@ streamlit run app.py
 - If `models/steganalysis_cnn.pth` is missing, the AI page will ask you to train the model first.
 - Add raw source images under `data/raw` and generate the cover/stego dataset with `python generate_dataset.py`.
 - Train the steganalysis model with `python ai/train.py` and evaluate with `python evaluate.py`.
+- If the dataset directories are missing, training will stop with a helpful message that points you back to the generation step.
+
+## Backend API (optional React frontend)
+
+A FastAPI backend is provided at `backend/main.py` to expose encode/decode/analyze/attack/predict endpoints suitable for a separate frontend.
+
+Run the backend server:
+
+```bash
+pip install -r requirements.txt
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Endpoints:
+- `POST /api/encode` - multipart form: `file`, `message`, `password` → returns PNG stego image
+- `POST /api/decode` - multipart form: `file`, `password` → returns JSON `{message: ...}`
+- `POST /api/analyze` - multipart form: `original`, `stego` → returns `{mse, psnr, ssim}`
+- `POST /api/attack` - multipart form: `file`, `attack`, `intensity` → returns attacked image
+- `POST /api/predict` - multipart form: `file` → returns `{label, probability, confidence}` (requires `models/steganalysis_cnn.pth`)
+
+- `POST /api/predict` - multipart form: `file` → returns `{label, probability, confidence}`. If a trained model is not present the server uses a lightweight heuristic fallback so predictions still work for demos.
+
+## Frontend (React + Vite)
+
+A simple React frontend scaffold lives in the `frontend/` folder. It demonstrates encode/decode/predict flows against the backend API.
+
+Run the frontend (requires Node.js and npm):
+
+```bash
+cd frontend
+npm install
+VITE_API_BASE=http://localhost:8000 npm run dev
+```
+
+Adjust `VITE_API_BASE` if your backend runs elsewhere.

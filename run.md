@@ -1,116 +1,89 @@
-# Running StegaAI Locally
+# Running StegaAI
 
-This guide explains how to run the StegaAI project locally on your laptop using VS Code.
+This file contains the exact steps to run the final StegaAI project for demonstration, evaluation, or submission.
 
-## 1. Setup Python environment
-
-1. Open the repository folder in VS Code.
-2. Open a terminal in VS Code (`Terminal > New Terminal`).
-3. Create a virtual environment:
-
+## 1. Open the project folder
 ```bash
-python3 -m venv .venv
+cd /workspaces/AI-Image-Steganography
 ```
 
-4. Activate the virtual environment:
-
-- macOS / Linux:
-
+## 2. Create and activate a virtual environment
+### Linux / macOS
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-- Windows PowerShell:
-
+### Windows PowerShell
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-- Windows CMD:
-
-```cmd
-.\.venv\Scripts\activate.bat
-```
-
-## 2. Install dependencies
-
-Run:
-
+## 3. Install dependencies
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-## 3. Use VS Code task runner
-
-The repository includes a VS Code task file at `.vscode/tasks.json`.
-
-To run a task:
-
-1. Open the command palette: `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS).
-2. Type `Run Task` and press Enter.
-3. Choose one of the available tasks:
-   - `Install dependencies`
-   - `Run Streamlit app`
-   - `Generate dataset`
-   - `Train CNN model`
-
-## 4. Run the Streamlit web app locally
-
-After installing dependencies, start the app using the task or command:
-
+## 4. Run the Streamlit application
 ```bash
 streamlit run app.py
 ```
 
-Then open the browser to the local address shown in the terminal, usually:
-
-```
+Open the browser at:
+```text
 http://localhost:8501
 ```
 
-## 5. Generate the dataset
+## 5. Use the application
+The app contains the following pages:
+- Dashboard
+- Encode / Decode
+- AI Steganalysis
+- Quality Analysis
+- History
 
-Place your source images in `data/raw/`.
+### Demo workflow
+1. Upload a cover image.
+2. Enter a message and password.
+3. Encode the message into the image.
+4. View the quality metrics.
+5. Decode the image later with the same password.
+6. Run AI analysis on uploaded images.
+7. Test attacks in the Attack Lab.
 
-Run:
-
+## 6. Optional: generate a dataset
+If you want to prepare the dataset for AI training:
 ```bash
 python generate_dataset.py
 ```
 
-This creates the following folders:
+This creates the dataset folders inside the data directory.
 
-- `data/train/cover`
-- `data/train/stego`
-- `data/validation/cover`
-- `data/validation/stego`
-- `data/test/cover`
-- `data/test/stego`
-
-## 6. Train the steganalysis CNN
-
-Use:
-
+## 7. Optional: train the CNN model
+If you want to train the steganalysis CNN:
 ```bash
 python ai/train.py
 ```
 
-After training, the model is saved to:
-
-- `models/steganalysis_cnn.pth`
-
-## 7. Run from VS Code terminal
-
-If you prefer the terminal instead of tasks, use these commands:
-
-```bash
-source .venv/bin/activate  # or Windows activation command
-streamlit run app.py
+The trained model is saved as:
+```text
+models/steganalysis_cnn.pth
 ```
 
-## 8. Additional notes
+## 8. Optional: run the backend API
+If you want to use the FastAPI backend:
+```bash
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+```
 
-- If you want to regenerate the dataset with different payload sizes, edit `generate_dataset.py` or pass new sizes using the script CLI.
-- If the app reports `models/steganalysis_cnn.pth` missing, train the model first.
-- Use `data/raw` for raw source images and keep the same raw images split into train/validation/test before generating stego images.
+## 9. Verification
+To verify the implementation after installation:
+```bash
+python -m pytest -q
+```
+
+Expected result:
+- 2 tests passed
+- 0 failures

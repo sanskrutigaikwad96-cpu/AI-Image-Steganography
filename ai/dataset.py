@@ -1,8 +1,23 @@
+from pathlib import Path
+
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
 
+def validate_dataset_dirs(train_dir, validation_dir, test_dir):
+    required_dirs = [train_dir, validation_dir, test_dir]
+    missing = [path for path in required_dirs if not Path(path).exists()]
+
+    if missing:
+        raise FileNotFoundError(
+            "Generate the dataset first by running 'python generate_dataset.py'. "
+            f"Missing dataset directories: {', '.join(missing)}"
+        )
+
+
 def create_loaders(train_dir, validation_dir, test_dir, batch_size=32):
+    validate_dataset_dirs(train_dir, validation_dir, test_dir)
+
     transform = transforms.Compose([
         transforms.Resize((128, 128)),
         transforms.ToTensor(),

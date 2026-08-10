@@ -9,3 +9,10 @@ pandas
 streamlit
 torch
 torchvision
+
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
+aiofiles
+requests
