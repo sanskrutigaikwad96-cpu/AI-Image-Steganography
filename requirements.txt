@@ -16,3 +16,7 @@ uvicorn[standard]
 python-multipart
 aiofiles
 requests
+
+# Database
+mysql-connector-python
+python-dotenv
